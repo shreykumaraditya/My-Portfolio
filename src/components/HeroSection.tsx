@@ -48,7 +48,7 @@ const HeroSection = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
     >
-      <p className=" text-primary text-sm mb-4 tracking-wider">
+      <p className=" text-primary text-sm mb-4 tracking-wider mt-9">
         {"Hello World"}
       </p>
 
@@ -97,7 +97,7 @@ const HeroSection = () => {
     </motion.div>
 
    <motion.div
-  className="absolute bottom-2 left-1/2 -translate-x-1/2 "
+  className="flex justify-center mt-16 opacity-60"
   animate={{
     y: [0, 14, 0],
   }}
