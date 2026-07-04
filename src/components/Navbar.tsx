@@ -136,9 +136,9 @@ const Navbar = () => {
 
               <button
                 onClick={() => handleNavClick("#home")}
-                className="text-lg font-bold text-gradient code-font"
+                className="text-lg font-bold text-primary code-font"
               >
-                {"< ADITYA />"}
+                {"< ADITYA >"}
               </button>
 
               <button

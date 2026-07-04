@@ -10,6 +10,10 @@ import {
   Globe,
 } from "lucide-react";
 
+// TODO: apna phone number yahan daal do
+const CONTACT_EMAIL = "shreykumaraditya19@gmail.com";
+const CONTACT_PHONE = "+91 96930 55883";
+
 const ContactSection = () => {
   const [form, setForm] = useState({
     name: "",
@@ -87,128 +91,218 @@ const ContactSection = () => {
       </p>
     </motion.div>
 
-    {/* Contact Form Box */}
-    <motion.form
-      onSubmit={handleSubmit}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="glass-card max-w-3xl mx-auto p-6 sm:p-8 space-y-6"
-    >
+    {/* Contact Form Box + side callouts */}
+    <div className="relative max-w-3xl mx-auto">
 
-      {/* Form Heading */}
-      {/* Name + Email */}
-      <div className="grid md:grid-cols-2 gap-4">
+      {/* LEFT CALLOUT — Email, desktop only */}
+      <div
+        className="hidden xl:flex flex-col items-end gap-3"
+        style={{ position: "absolute", right: "calc(100% + 1.5rem)", top: "4.5rem" }}
+      >
+        <div className="flex items-center gap-2 code-font text-sm text-primary whitespace-nowrap glass-card px-4 py-2 rounded-full">
+          <Mail size={16} />
+          {CONTACT_EMAIL}
+        </div>
 
-        {/* Name */}
+        <svg width="96" height="72" viewBox="0 0 96 72" fill="none">
+          <defs>
+            <linearGradient id="emailLineGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="hsl(var(--primary) / 0.15)" />
+              <stop offset="100%" stopColor="hsl(var(--primary) / 0.7)" />
+            </linearGradient>
+            <filter id="emailGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* static thin base line */}
+          <path
+            id="emailPath"
+            d="M18,10 C48,20 40,52 82,58"
+            stroke="url(#emailLineGrad)"
+            strokeWidth="1.5"
+            fill="none"
+          />
+
+          {/* arrowhead, subtle glow */}
+          <polygon
+            points="76,52 90,58 76,64"
+            fill="hsl(var(--primary))"
+            filter="url(#emailGlow)"
+          />
+
+          {/* traveling pulse dot */}
+          <circle r="3.5" fill="hsl(var(--primary))" filter="url(#emailGlow)">
+            <animateMotion
+              dur="2.4s"
+              repeatCount="indefinite"
+              path="M18,10 C48,20 40,52 82,58"
+            />
+          </circle>
+        </svg>
+      </div>
+
+      {/* RIGHT CALLOUT — Phone, desktop only */}
+      <div
+        className="hidden xl:flex flex-col items-start gap-3"
+        style={{ position: "absolute", left: "calc(100% + 1.5rem)", top: "18rem" }}
+      >
+        <svg width="96" height="72" viewBox="0 0 96 72" fill="none">
+          <defs>
+            <linearGradient id="phoneLineGrad" x1="1" y1="1" x2="0" y2="0">
+              <stop offset="0%" stopColor="hsl(var(--primary) / 0.15)" />
+              <stop offset="100%" stopColor="hsl(var(--primary) / 0.7)" />
+            </linearGradient>
+            <filter id="phoneGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* static thin base line — tail (bottom-right) sits near the phone number, arrowhead (top-left) points at the box */}
+          <path
+            d="M78,62 C48,52 56,20 14,14"
+            stroke="url(#phoneLineGrad)"
+            strokeWidth="1.5"
+            fill="none"
+          />
+
+          {/* arrowhead, subtle glow */}
+          <polygon
+            points="20,20 6,14 20,8"
+            fill="hsl(var(--primary))"
+            filter="url(#phoneGlow)"
+          />
+
+          {/* traveling pulse dot */}
+          <circle r="3.5" fill="hsl(var(--primary))" filter="url(#phoneGlow)">
+            <animateMotion
+              dur="2.6s"
+              repeatCount="indefinite"
+              path="M78,62 C48,52 56,20 14,14"
+            />
+          </circle>
+        </svg>
+
+        <div className="flex items-center gap-2 code-font text-sm text-primary whitespace-nowrap glass-card px-4 py-2 rounded-full">
+          <Phone size={16} />
+          {CONTACT_PHONE}
+        </div>
+      </div>
+
+      <motion.form
+        onSubmit={handleSubmit}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="glass-card p-6 sm:p-8 space-y-6"
+      >
+
+        {/* Form Heading */}
+        {/* Name + Email */}
+        <div className="grid md:grid-cols-2 gap-4">
+
+          {/* Name */}
+          <div>
+            <label className="text-sm font-medium text-foreground mb-2 block">
+              Your Name
+            </label>
+
+            <input
+              type="text"
+              placeholder="Aditya Kumar"
+              value={form.name}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  name: e.target.value,
+                })
+              }
+              className="w-full px-4 py-4 rounded-lg bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
+            />
+          </div>
+
+          {/* Email */}
+          <div>
+            <label className="text-sm font-medium text-foreground mb-2 block">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              placeholder="you@example.com"
+              value={form.email}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  email: e.target.value,
+                })
+              }
+              className="w-full px-4 py-4 rounded-lg bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
+            />
+          </div>
+
+        </div>
+
+        {/* Subject */}
         <div>
           <label className="text-sm font-medium text-foreground mb-2 block">
-            Your Name
+            Subject
           </label>
 
           <input
             type="text"
-            placeholder="Aditya Kumar"
-            value={form.name}
+            placeholder="What's this about?"
+            value={form.subject || ""}
             onChange={(e) =>
               setForm({
                 ...form,
-                name: e.target.value,
+                subject: e.target.value,
               })
             }
             className="w-full px-4 py-4 rounded-lg bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
           />
         </div>
 
-        {/* Email */}
+        {/* Message */}
         <div>
           <label className="text-sm font-medium text-foreground mb-2 block">
-            Email Address
+            Your Message
           </label>
 
-          <input
-            type="email"
-            placeholder="you@example.com"
-            value={form.email}
+          <textarea
+            rows={5}
+            placeholder="Tell me about your project or idea..."
+            value={form.message}
             onChange={(e) =>
               setForm({
                 ...form,
-                email: e.target.value,
+                message: e.target.value,
               })
             }
-            className="w-full px-4 py-4 rounded-lg bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
+            className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all resize-none"
           />
         </div>
 
-      </div>
+        {/* Button */}
+        <button
+          type="submit"
+          className="glow-btn-solid w-full flex items-center justify-center gap-2 py-4"
+        >
+          <Send size={18} />
+          Send Message
+        </button>
+        
+      </motion.form>
 
-      {/* Subject */}
-      <div>
-        <label className="text-sm font-medium text-foreground mb-2 block">
-          Subject
-        </label>
-
-        <input
-          type="text"
-          placeholder="What's this about?"
-          value={form.subject || ""}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              subject: e.target.value,
-            })
-          }
-          className="w-full px-4 py-4 rounded-lg bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
-        />
-      </div>
-
-      {/* Message */}
-      <div>
-        <label className="text-sm font-medium text-foreground mb-2 block">
-          Your Message
-        </label>
-
-        <textarea
-          rows={5}
-          placeholder="Tell me about your project or idea..."
-          value={form.message}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              message: e.target.value,
-            })
-          }
-          className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all resize-none"
-        />
-      </div>
-
-      {/* Button */}
-      <button
-        type="submit"
-        className="glow-btn-solid w-full flex items-center justify-center gap-2 py-4"
-      >
-        <Send size={18} />
-        Send Message
-      </button>
-
-      {/* Bottom Info */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 border-t border-border/50 text-sm text-muted-foreground">
-
-        <div className="flex items-center gap-2">
-          <Mail size={16} className="text-primary" />
-          Email
-        </div>
-
-        <div className="hidden sm:block w-1 h-1 rounded-full bg-muted-foreground" />
-
-        <div className="flex items-center gap-2">
-          <Globe size={16} className="text-primary" />
-          Website
-        </div>
-
-      </div>
-
-    </motion.form>
+    </div>
 
   </div>
 </section>
